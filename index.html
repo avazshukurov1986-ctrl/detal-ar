@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Detal AR — WebAR Studio</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body class="app">
+  <div id="viewer" hidden></div>
+  <div id="ar" hidden></div>
+
+  <div id="start">
+    <div class="card">
+      <h1>Detal AR</h1>
+      <img src="markers/marker.png" alt="AR marker rasmi">
+      <p>Markerni chop eting yoki boshqa ekranda oching, so‘ng kamerani unga qarating. Detal uning ustida paydo bo‘ladi.</p>
+      <button id="btnCamera" class="primary" disabled>Kamerani yoqish</button>
+      <button id="btn3d" disabled>Kamerasiz 3D ko‘rish</button>
+      <div class="row">
+        <a class="btn" href="markers/marker.png" download="detal-ar-marker.png">Markerni yuklab olish</a>
+        <a class="btn" href="marker-yaratish.html">O‘z markerim</a>
+      </div>
+      <p id="error" role="alert"></p>
+    </div>
+  </div>
+
+  <div id="top" hidden>
+    <button id="btnBack" aria-label="Bosh sahifaga qaytish">← Orqaga</button>
+    <div id="status" role="status">
+      <span id="chipCam" class="chip"></span>
+      <span id="chipMarker" class="chip"></span>
+    </div>
+    <button id="btnFull">To‘liq ekran</button>
+  </div>
+
+  <div id="bottom" hidden>
+    <div id="rotPanel" class="panel" hidden>
+      <div class="axes" role="group" aria-label="Avtomatik aylanish o‘qi">
+        <button data-axis="x" aria-pressed="false">X o‘qi</button>
+        <button data-axis="y" aria-pressed="true">Y o‘qi</button>
+        <button data-axis="z" aria-pressed="false">Z o‘qi</button>
+      </div>
+      <label class="slider">X<input type="range" data-rot="x" min="0" max="360" value="0"><output>0°</output></label>
+      <label class="slider">Y<input type="range" data-rot="y" min="0" max="360" value="0"><output>0°</output></label>
+      <label class="slider">Z<input type="range" data-rot="z" min="0" max="360" value="0"><output>0°</output></label>
+    </div>
+    <div class="panel" id="extra">
+      <span id="models" style="display:contents"></span>
+      <button id="btnOpen">📂 Model yuklash</button>
+      <span id="views" style="display:contents">
+        <button data-view="front">Old</button>
+        <button data-view="top">Ust</button>
+        <button data-view="side">Yon</button>
+        <button data-view="iso">Izometriya</button>
+        <button id="btnCenter">Markazlash</button>
+      </span>
+    </div>
+    <div class="panel" id="main">
+      <button id="btnSpin" aria-pressed="false"><i>⟳</i>Aylantirish</button>
+      <button id="btnStand" aria-pressed="false"><i>⇧</i>Tik qo‘yish</button>
+      <button id="btnJoin" aria-pressed="true"><i>⧉</i>Birikish</button>
+      <button id="btnReset"><i>↺</i>Asl holat</button>
+    </div>
+  </div>
+
+  <input id="fileInput" type="file" multiple hidden
+         accept=".glb,.gltf,.bin,.obj,.mtl,.stl,.png,.jpg,.jpeg,.webp">
+  <div id="toast" role="status" hidden></div>
+  <div id="busy" hidden><span id="busyText">Yuklanmoqda…</span></div>
+
+  <script>
+    if (location.protocol === 'file:')
+      document.getElementById('error').textContent =
+        'Ilova fayldan to‘g‘ridan-to‘g‘ri ochilmaydi. Uni GitHub Pages orqali yoki lokal serverda oching (README.md ga qarang).';
+  </script>
+</body>
+</html>
