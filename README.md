@@ -13,8 +13,11 @@ WebAR-Studio/
 ├── js/loaders.js           GLB / GLTF / OBJ / STL o‘qish
 ├── models/gayka.glb        rezbali olti qirrali gayka
 ├── models/birikma.glb      bolt + shayba + gayka (3 qism)
-├── markers/marker.png      chop etiladigan marker
-├── markers/marker.mind     o‘sha markerning kompilyatsiya qilingan fayli
+├── manifest.webmanifest, sw.js, icons/   telefonga o‘rnatish va internetsiz ishlash (PWA)
+├── make-sw.sh              fayllar o‘zgargach sw.js ni yangilaydi
+├── markers/marker.png      chop etiladigan marker (gayka + naqsh), marker.mind — uning fayli
+├── markers/marker-gayka.*  faqat gayka rasmi marker (ilovada «Faqat gayka rasmi bilan»)
+├── markers/detal-tozalangan.png  fondan ajratilgan, rangi to‘yintirilgan gayka
 ├── markers/gayka-rasm.png  asl rasm
 └── vendor/                 Three.js r160, MindAR 1.2.5 (CDN kerak emas)
 ```
@@ -90,3 +93,15 @@ Kompyuterda oldindan sinash: papka ichida `python -m http.server 8000`, so‘ng 
 | Marker topilmaydi | Yorug‘roq joy, yaltiramaydigan qog‘oz, butun marker kadrda |
 | Detal titraydi | Markerni kattaroq chop eting, telefonni sekinroq harakatlantiring |
 | Model yuklanmaydi | Fayl nomi va papkasini tekshiring: GitHub katta-kichik harfni farqlaydi |
+
+## 8. Internetsiz ishlash va telefonga o‘rnatish
+
+Sayt PWA sifatida tayyorlangan. Bir marta internet bilan ochilgach, hamma fayl telefon xotirasiga saqlanadi va keyin internetsiz ham ishlaydi (3D, kamera, marker).
+
+1. Android Chrome'da saytni oching va bir necha soniya kuting.
+2. Menyu (⋮) → **Ilovani o‘rnatish** (yoki **Bosh ekranga qo‘shish**).
+3. Bosh ekrandagi «Detal AR» belgisidan oching.
+
+Fayllarni o‘zgartirsangiz: `sh make-sw.sh`, so‘ng GitHub'ga yuklang. Aks holda telefon eski versiyani ko‘rsatadi.
+
+**APK haqida.** Tayyor `Detal-AR.apk` bu yerda yig‘ilmadi (Android SDK yuklab bo‘lmadi). PWA o‘rniga APK kerak bo‘lsa: https://www.pwabuilder.com ga saytingiz manzilini kiriting → Android → Download.

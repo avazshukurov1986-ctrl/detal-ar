@@ -5,7 +5,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { loadFromUrl, loadFromFiles, UserError } from './loaders.js';
 
 const $ = id => document.getElementById(id);
-const MARKER_SRC = 'markers/marker.mind';
+const MARKER_SRC = new URLSearchParams(location.search).get('marker') === 'gayka'
+  ? 'markers/marker-gayka.mind' : 'markers/marker.mind';
 const AR_MODEL_SIZE = 0.65;   // modelning eng katta o'lchami, marker kengligiga nisbatan
 
 const BUILTIN = [
@@ -436,5 +437,11 @@ arEl.addEventListener('wheel', e => {
   $('btnCamera').disabled = $('btn3d').disabled = false;
   document.body.dataset.ready = 1;
 })();
+
+/* Internetsiz ishlash + telefonga o'rnatish */
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(console.warn);
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('btnInstall').hidden = false; });
+$('btnInstall').onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('btnInstall').hidden = true; };
 
 window.__detalAR = { state, root };   // sinov uchun

@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Detal AR — WebAR Studio</title>
+<meta name="theme-color" content="#9a6f00">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/192.png">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">
 { "imports": {
@@ -27,6 +31,10 @@
       <div class="row">
         <a class="btn" href="markers/marker.png" download="detal-ar-marker.png">Markerni yuklab olish</a>
         <a class="btn" href="marker-yaratish.html">O‘z markerim</a>
+      </div>
+      <div class="row">
+        <a class="btn" href="?marker=gayka">Faqat gayka rasmi bilan</a>
+        <button id="btnInstall" hidden>Telefonga o‘rnatish</button>
       </div>
       <p id="error" role="alert"></p>
     </div>
